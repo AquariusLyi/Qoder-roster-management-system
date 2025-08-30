@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.roster.mapper.DepartmentMapper">
+    
+    <!-- 基础字段映射 -->
+    <resultMap id="BaseResultMap" type="com.example.roster.entity.Department">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="parent_name" property="parentName"/>
+        <result column="sort" property="sort"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <!-- 基础字段 -->
+    <sql id="Base_Column_List">
+        d.id, d.name, d.parent_id, p.name as parent_name, d.sort, d.create_time, d.update_time
+    </sql>
+    
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM department d
+        LEFT JOIN department p ON d.parent_id = p.id
+        WHERE d.id = #{id}
+    </select>
+    
+    <!-- 根据条件查询 -->
+    <select id="selectByQuery" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM department d
+        LEFT JOIN department p ON d.parent_id = p.id
+        <where>
+            <if test="name != null and name != ''">
+                AND d.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="parentId != null">
+                AND d.parent_id = #{parentId}
+            </if>
+        </where>
+        ORDER BY d.sort ASC, d.create_time ASC
+    </select>
+    
+    <!-- 查询所有部门 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM department d
+        LEFT JOIN department p ON d.parent_id = p.id
+        ORDER BY d.sort ASC, d.create_time ASC
+    </select>
+    
+    <!-- 根据父级ID查询子部门 -->
+    <select id="selectByParentId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM department d
+        LEFT JOIN department p ON d.parent_id = p.id
+        WHERE d.parent_id = #{parentId}
+        ORDER BY d.sort ASC, d.create_time ASC
+    </select>
+    
+    <!-- 新增部门 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO department (name, parent_id, sort)
+        VALUES (#{name}, #{parentId}, #{sort})
+    </insert>
+    
+    <!-- 更新部门 -->
+    <update id="updateById">
+        UPDATE department
+        <set>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除部门 -->
+    <delete id="deleteById">
+        DELETE FROM department WHERE id = #{id}
+    </delete>
+    
+    <!-- 根据名称查询数量（重名检查） -->
+    <select id="countByName" resultType="long">
+        SELECT COUNT(1) FROM department 
+        WHERE name = #{name}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+    
+</mapper>
