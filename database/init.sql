@@ -1,10 +1,10 @@
 -- 花名册管理系统数据库初始化脚本
 
 -- 创建数据库
-CREATE DATABASE IF NOT EXISTS `roster_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS `roster_db_qoder` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- 使用数据库
-USE `roster_db`;
+USE `roster_db_qoder`;
 
 -- 部门信息表
 DROP TABLE IF EXISTS `department`;

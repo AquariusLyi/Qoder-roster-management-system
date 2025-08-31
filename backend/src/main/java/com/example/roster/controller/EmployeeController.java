@@ -59,7 +59,7 @@ public class EmployeeController {
      * 新增员工
      */
     @PostMapping
-    public Result<Void> save(@RequestBody @Valid Employee employee) {
+    public Result<String> save(@RequestBody @Valid Employee employee) {
         try {
             employeeService.save(employee);
             return Result.success("新增员工成功");
@@ -73,7 +73,7 @@ public class EmployeeController {
      * 更新员工信息
      */
     @PutMapping("/{id}")
-    public Result<Void> update(@PathVariable @NotNull Long id, 
+    public Result<String> update(@PathVariable @NotNull Long id, 
                               @RequestBody @Valid Employee employee) {
         try {
             employee.setId(id);
@@ -89,7 +89,7 @@ public class EmployeeController {
      * 删除员工
      */
     @DeleteMapping("/{id}")
-    public Result<Void> deleteById(@PathVariable @NotNull Long id) {
+    public Result<String> deleteById(@PathVariable @NotNull Long id) {
         try {
             employeeService.deleteById(id);
             return Result.success("删除员工成功");
@@ -103,7 +103,7 @@ public class EmployeeController {
      * 批量删除员工
      */
     @DeleteMapping
-    public Result<Void> deleteByIds(@RequestBody List<Long> ids) {
+    public Result<String> deleteByIds(@RequestBody List<Long> ids) {
         try {
             employeeService.deleteByIds(ids);
             return Result.success("批量删除员工成功");
@@ -131,7 +131,7 @@ public class EmployeeController {
      * Excel导入员工信息
      */
     @PostMapping("/import")
-    public Result<Void> importFromExcel(@RequestParam("file") MultipartFile file) {
+    public Result<String> importFromExcel(@RequestParam("file") MultipartFile file) {
         try {
             employeeService.importFromExcel(file);
             return Result.success("导入员工信息成功");
@@ -145,7 +145,7 @@ public class EmployeeController {
      * Excel导出员工信息
      */
     @GetMapping("/export")
-    public Result<Void> exportToExcel(EmployeeQueryDTO queryDTO) {
+    public Result<String> exportToExcel(EmployeeQueryDTO queryDTO) {
         try {
             employeeService.exportToExcel(queryDTO);
             return Result.success("导出员工信息成功");

@@ -71,7 +71,7 @@ public class DepartmentController {
      * 新增部门
      */
     @PostMapping
-    public Result<Void> save(@RequestBody @Valid Department department) {
+    public Result<String> save(@RequestBody @Valid Department department) {
         try {
             departmentService.save(department);
             return Result.success("新增部门成功");
@@ -85,7 +85,7 @@ public class DepartmentController {
      * 更新部门信息
      */
     @PutMapping("/{id}")
-    public Result<Void> update(@PathVariable @NotNull Long id, 
+    public Result<String> update(@PathVariable @NotNull Long id, 
                               @RequestBody @Valid Department department) {
         try {
             department.setId(id);
@@ -101,7 +101,7 @@ public class DepartmentController {
      * 删除部门
      */
     @DeleteMapping("/{id}")
-    public Result<Void> deleteById(@PathVariable @NotNull Long id) {
+    public Result<String> deleteById(@PathVariable @NotNull Long id) {
         try {
             departmentService.deleteById(id);
             return Result.success("删除部门成功");
